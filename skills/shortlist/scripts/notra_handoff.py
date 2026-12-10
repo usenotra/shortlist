@@ -70,8 +70,6 @@ MAX_MARKETS = 10
 MAX_LANGUAGES = 4
 MAX_ENGINES = 20
 
-# Markets Notra maps to a tracking language. Anything else is passed on, and the person picks the
-# language on the review page.
 KNOWN_MARKETS = {
     "us", "usa", "united states", "uk", "gb", "united kingdom", "great britain", "ie", "ireland", "ca",
     "canada", "au", "australia", "nz", "new zealand", "in", "india", "de", "germany", "at", "austria",
@@ -81,7 +79,6 @@ KNOWN_MARKETS = {
     "denmark", "no", "norway", "fi", "finland", "tr", "turkey",
 }
 
-# Two-part public suffixes, so "gatehouse.co.uk" isn't read as a subdomain.
 TWO_PART_SUFFIXES = {
     "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk", "com.au", "net.au", "org.au",
     "co.nz", "org.nz", "co.jp", "ne.jp", "or.jp", "co.kr", "co.in", "com.br", "com.mx", "com.ar",
@@ -131,8 +128,6 @@ def describe_error(status, payload):
             text += f"\n  - {issue.get('path', '')}: {issue.get('message', '')}"
     return text
 
-
-# ---------- reading the audit folder ----------
 
 def bare_host(value):
     value = re.sub(r"^[a-z][a-z0-9+.-]*://", "", str(value or "").strip(), flags=re.I)
@@ -215,7 +210,6 @@ def is_separator(cells):
 
 
 def load_prompt_rows(path):
-    """Rows of the first table in prompts.md that has an id and a prompt column, as dicts."""
     rows, header = [], None
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -516,8 +510,6 @@ def load_or_build(folder, args):
     return body
 
 
-# ---------- HTTP ----------
-
 def http(method, url, body=None, headers=None, form=False, retry=True):
     data = None
     hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json"}
@@ -561,8 +553,6 @@ def retry_after(header, payload, default):
             continue
     return default
 
-
-# ---------- identity (WorkOS agent registration) ----------
 
 def identity_path():
     base = os.environ.get("XDG_CONFIG_HOME", "")
@@ -740,7 +730,6 @@ class Identity:
         return {"type": "service_auth", "claim_token": token, "login_hint": hint}
 
     def claim_url(self):
-        """Mint a claim attempt and return its verification_uri (not a secret)."""
         for attempt in range(2):
             token = claim_token_of(self.entry)
             claim_exp = iso_ts(dig(self.entry, "response", "claim", "expires_at"))
@@ -788,8 +777,6 @@ class Identity:
         self.save()
         self._token = None
 
-
-# ---------- Notra API ----------
 
 def api_base(args):
     return (args.api_base or os.environ.get("NOTRA_API_BASE") or DEFAULT_API_BASE).rstrip("/")
@@ -950,9 +937,7 @@ def fetch_status(ident, state):
     return res
 
 
-def renew_claim(ident, state, res):
-    """Send a fresh claim attempt once the last one expired. WorkOS attempts live minutes, the
-    review can take longer, so the link has to be current when the person approves."""
+def renew_claim(ident, state, res, force=False):
     if ident.claimed or res.get("status") not in ("pending", "approved"):
         return False
     stage = res.get("stage")
@@ -961,7 +946,7 @@ def renew_claim(ident, state, res):
     if stage not in ("awaiting_review", "awaiting_payment", "awaiting_code"):
         return False
     expires = iso_ts(ident.entry.get("attemptExpiresAt") if ident.entry else None)
-    if expires and expires > time.time() + 5:
+    if not force and expires and expires > time.time() + 5:
         return False
     base = state.get("apiBase") or DEFAULT_API_BASE
     try:
@@ -971,6 +956,7 @@ def renew_claim(ident, state, res):
     except ApiError as e:
         note(f"couldn't renew the approval link yet ({e}); trying again shortly")
         return False
+    note("sent Notra a fresh approval link for " + str(ident.entry.get("loginHint") or "the person"))
     return True
 
 
@@ -999,12 +985,20 @@ def cmd_status(args):
     folder = check_folder(args.folder)
     state = load_state(folder)
     ident = ident_for_state(args, state, folder)
+    force_renew = False
+    if args.email and ident.entry and args.email.strip().lower() != str(ident.entry.get("loginHint", "")).lower():
+        ident.login_hint = args.email.strip()
+        force_renew = True
     deadline = time.time() + args.timeout * 60
     last = None
     while True:
         res = fetch_status(ident, state)
         merge_status(state, res)
         save_state(folder, state)
+        if force_renew and renew_claim(ident, state, res, force=True):
+            force_renew = False
+            continue
+        force_renew = False
         key = (res.get("status"), res.get("stage"), res.get("humanMessage"))
         if key != last and not args.json:
             report_status(res, folder)
@@ -1024,8 +1018,12 @@ def cmd_status(args):
         time.sleep(max(2, int(res.get("intervalSeconds") or 5)))
     if args.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
-    if res.get("stage") == "awaiting_code":
+    if res.get("stage") == "awaiting_code" and res.get("codeReady"):
         print(f"Ask the person for the code Notra is showing them, then run `notra_handoff.py code {folder} <CODE>`.")
+    elif res.get("stage") == "awaiting_code":
+        print("Notra is waiting for a current approval link. If the person signs in to Notra with a different email "
+              f"than {ident.entry.get('loginHint') if ident.entry else 'the one you sent'}, ask for it and run "
+              f"`notra_handoff.py status {folder} --wait --email <their email>`.")
     if res.get("status") == "approved" and res.get("applied"):
         finish(folder, state, res)
     return EXIT_OK
@@ -1105,8 +1103,6 @@ def cmd_finish(args):
     finish(folder, state, res)
     return EXIT_OK
 
-
-# ---------- write-back ----------
 
 def finish(folder, state, res):
     project, org = res.get("project") or {}, res.get("organization") or {}
@@ -1221,8 +1217,6 @@ def join_row(lead, cells):
     return lead + "| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |"
 
 
-# ---------- first scan ----------
-
 def cmd_wait_scan(args):
     folder = check_folder(args.folder)
     state = load_state(folder, required=False)
@@ -1291,8 +1285,6 @@ def latest_scan(res):
     return None
 
 
-# ---------- forget ----------
-
 def cmd_forget(args):
     issuer = issuer_of(args)
     entry = load_identities()["identities"].get(issuer)
@@ -1319,8 +1311,6 @@ def cmd_forget(args):
     print("Forgot the Notra agent identity." + (" It was revoked first." if not args.local_only else ""))
     return EXIT_OK
 
-
-# ---------- CLI ----------
 
 COMMANDS = ("build", "start", "status", "code", "finish", "wait-scan", "forget")
 
@@ -1366,6 +1356,8 @@ def main():
                     "needed)")
     st.add_argument("--timeout", type=int, default=30, help="minutes to wait with --wait (default 30)")
     st.add_argument("--json", action="store_true", help="print Notra's response as JSON")
+    st.add_argument("--email", help="the email the person signs in to Notra with, when it differs from the one "
+                    "sent with start; sends a new approval link for it")
     c = sub.add_parser("code", parents=[conn], help="submit the code the person read from Notra",
                        description="Submit the code Notra showed the person after they approved. Only ever pass a "
                        "code the person gave you. Then writes the Notra ids back into the folder.")
