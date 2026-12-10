@@ -1,4 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.svg">
+  <img alt="Shortlist by Notra: why AI answers recommend your competitors, and what to fix first" src=".github/banner-light.svg">
+</picture>
+
 # Shortlist
+
+[![skills.sh installs](https://shieldcn.dev/skills/usenotra/shortlist/shortlist.svg)](https://skills.sh/usenotra/shortlist)
+[![Release](https://shieldcn.dev/github/usenotra/shortlist/release.svg)](https://github.com/usenotra/shortlist/releases)
+[![License](https://shieldcn.dev/github/usenotra/shortlist/license.svg)](LICENSE)
+[![GitHub stars](https://shieldcn.dev/github/usenotra/shortlist/stars.svg)](https://github.com/usenotra/shortlist/stargazers)
+[![Built by Notra](https://shieldcn.dev/badge/built_by-Notra-C8B2EE.svg)](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
 
 An agent skill for GEO / AEO: how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity,
 Claude, Copilot and coding agents mention, cite, recommend and describe your brand, why competitors
@@ -89,6 +100,28 @@ claude mcp add --transport http notra https://mcp.usenotra.com/mcp
 
 Then ask: "How do we show up in ChatGPT?", "Run a GEO audit for example.com", or "Why did our
 Perplexity visibility drop?"
+
+## Track it every week with Notra
+
+Shortlist is one careful pass. AI answers change from one week to the next, so a single audit
+tells you where you stand today and not whether your fixes worked.
+[Notra](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) asks
+your buyer questions on a schedule across engines and languages and keeps the history, so you can
+see what moved after you shipped.
+
+- **Visibility over time:** mentions, rank, share of voice and first picks per engine, prompt and
+  competitor.
+- **Why competitors win:** the pages and lists AI cites for each question, and which of them name
+  you.
+- **AI crawler and assistant traffic:** which bots read your site and which visits came from AI
+  answers.
+- **From finding to fix:** content gaps, briefs and drafts your team reviews before anything ships.
+
+When Notra is connected, Shortlist reads all of this directly, and `notra_handoff.py` can move a
+finished audit's prompts and competitors into Notra once you approve it.
+
+[Run a free scan](https://usenotra.com/features/free-scan?utm_source=github&utm_medium=readme&utm_campaign=shortlist):
+30 answers from ChatGPT and Google AI Overviews for your brand. It needs a company email and no card.
 
 ## Layout
 
