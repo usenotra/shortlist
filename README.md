@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.svg">
-  <img alt="Shortlist by Notra: why AI answers recommend your competitors, and what to fix first" src=".github/banner-light.svg">
+  <img alt="Shortlist by Notra shows why AI answers recommend your competitors and what to fix first" src=".github/banner-light.svg">
 </picture>
 
 # Shortlist
@@ -11,30 +11,38 @@
 [![GitHub stars](https://shieldcn.dev/github/usenotra/shortlist/stars.svg)](https://github.com/usenotra/shortlist/stargazers)
 [![Built by Notra](https://shieldcn.dev/badge/built_by-Notra-C8B2EE.svg)](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
 
-An agent skill for GEO / AEO: how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity,
-Claude, Copilot and coding agents mention, cite, recommend and describe your brand, why competitors
-get picked instead, and what to fix first.
+Shortlist is an agent skill for GEO and AEO. It shows how ChatGPT, Google AI Overviews and AI
+Mode, Gemini, Claude, Copilot and coding agents mention, cite, recommend and describe your brand,
+explains why competitors get picked instead and tells you what to fix first.
 
-It goes past mentions to **recommendations**: a brand climbs from retrieved to cited to mentioned to
-recommended, and each step needs different work. Every number carries its source and sample size,
-every action cites evidence, and it won't recommend tactics the evidence doesn't support.
+The skill looks past mentions to recommendations, because a brand climbs from retrieved to cited to
+mentioned to recommended and each step needs different work. Every number in a report carries its
+source and sample size, every action cites its evidence and the skill won't suggest a tactic that
+the evidence doesn't support.
 
 ## What it does
 
-- **Audits** end to end: scope, prompt set (category words and buyer words), baseline per engine,
-  the recommendation read, loss reasons, cited sources and who is on them, wrong facts, sentiment,
-  crawler access, brand image, devtools and shopping checks, a ranked action list, drafted fixes and
-  a re-measure plan.
-- **Answers everyday questions** in a few lines: how are we doing, why did ChatGPT drop, who's
-  beating us, what should we write next, did that page work, where should we get listed.
-- **Runs on Notra's data** when the Notra MCP server or CLI is connected: repeated scans across
-  engines and languages, the searches engines ran, shelf space, cited-source scores, AI crawler and
-  assistant traffic, Search Console and Bing data, briefs and content impact. Without Notra it falls
-  back to a manual collection protocol.
+A full audit covers these steps:
+
+- scope and a prompt set built from category words and buyer words
+- a baseline per engine and a read of who gets recommended
+- loss reasons, the sources AI cites and who appears on them
+- wrong facts, sentiment, crawler access and the brand image AI answers pick
+- devtools and shopping checks for brands that need them
+- a ranked action list with drafted fixes and a plan to measure again
+
+The skill also answers everyday questions in a few lines, such as how you're doing, why ChatGPT
+visibility dropped, who is beating you, what to write next, whether a page worked and where to get
+listed.
+
+When the Notra MCP server or CLI is connected, the skill reads Notra's repeated scans across engines
+and languages, the searches the engines ran, shelf space, cited-source scores, AI crawler and
+assistant traffic, Search Console and Bing data, briefs and content impact. Without Notra it uses a
+manual collection protocol instead.
 
 ## Scripts
 
-Python 3, standard library only.
+The scripts need Python 3 and use only the standard library.
 
 | Script | What it does |
 | --- | --- |
@@ -53,7 +61,8 @@ Python 3, standard library only.
 
 ## Install
 
-Any agent that reads skills (Claude Code, Codex, Cursor, Copilot, OpenCode, Amp and more):
+Any agent that reads skills can install Shortlist with the skills CLI, including Claude Code, Codex,
+Cursor, Copilot, OpenCode and Amp.
 
 ```bash
 npx skills add usenotra/shortlist
@@ -62,7 +71,7 @@ npx skills add usenotra/shortlist
 This repository is also a plugin marketplace named `notra`, so the agents below can install it as
 a plugin.
 
-Claude Code, from the terminal:
+To install the plugin in Claude Code from the terminal, run these two commands.
 
 ```bash
 claude plugin marketplace add usenotra/shortlist
@@ -72,56 +81,57 @@ claude plugin install shortlist@notra
 Inside a session, the same commands work as `/plugin marketplace add usenotra/shortlist` and
 `/plugin install shortlist@notra`.
 
-Codex:
+In Codex, add the marketplace and then the plugin.
 
 ```bash
 codex plugin marketplace add usenotra/shortlist
 codex plugin add shortlist@notra
 ```
 
-GitHub Copilot CLI:
+The GitHub Copilot CLI uses the same two steps.
 
 ```bash
 copilot plugin marketplace add usenotra/shortlist
 copilot plugin install shortlist@notra
 ```
 
-Cursor: use `npx skills add usenotra/shortlist` above. On a Teams or Enterprise plan, an admin can
-also add this repository as a team marketplace under Dashboard, Plugins & MCPs, New marketplace,
-Import from a repository.
+In Cursor, use the `npx skills add usenotra/shortlist` command above. On a Teams or Enterprise
+plan, an admin can also add this repository as a team marketplace under Dashboard, Plugins & MCPs,
+New marketplace, Import from a repository.
 
-Or copy `skills/shortlist` into your agent's skills folder (`.claude/skills/`, `.agents/skills/`).
+You can also copy `skills/shortlist` into your agent's skills folder, such as `.claude/skills/` or
+`.agents/skills/`.
 
-Connect Notra for measured data (optional):
+If you want the skill to work from measured data instead of a manual sample, connect Notra.
 
 ```bash
 claude mcp add --transport http notra https://mcp.usenotra.com/mcp
 ```
 
-Then ask: "How do we show up in ChatGPT?", "Run a GEO audit for example.com", or "Why did our
-Perplexity visibility drop?"
+Then ask your agent something like "How do we show up in ChatGPT?", "Run a GEO audit for
+example.com" or "Why did our AI Overviews visibility drop?"
 
 ## Track it every week with Notra
 
-Shortlist is one careful pass. AI answers change from one week to the next, so a single audit
-tells you where you stand today and not whether your fixes worked.
+Shortlist runs one careful pass, and AI answers change from one week to the next, so a single audit
+tells you where you stand today but not whether your fixes worked.
 [Notra](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) asks
 your buyer questions on a schedule across engines and languages and keeps the history, so you can
 see what moved after you shipped.
 
-- **Visibility over time:** mentions, rank, share of voice and first picks per engine, prompt and
-  competitor.
-- **Why competitors win:** the pages and lists AI cites for each question, and which of them name
-  you.
-- **AI crawler and assistant traffic:** which bots read your site and which visits came from AI
-  answers.
-- **From finding to fix:** content gaps, briefs and drafts your team reviews before anything ships.
+With Notra you get these on top of the audit:
 
-When Notra is connected, Shortlist reads all of this directly, and `notra_handoff.py` can move a
-finished audit's prompts and competitors into Notra once you approve it.
+- mentions, rank, share of voice and first picks over time for each engine, prompt and competitor
+- the pages and lists AI cites for each question, with the ones that name you marked
+- the AI crawlers that read your site and the visits that came from AI answers
+- content gaps, briefs and drafts that your team reviews before anything ships
 
-[Run a free scan](https://usenotra.com/features/free-scan?utm_source=github&utm_medium=readme&utm_campaign=shortlist):
-30 answers from ChatGPT and Google AI Overviews for your brand. It needs a company email and no card.
+When Notra is connected, Shortlist reads this data directly. After an audit, `notra_handoff.py` can
+move its prompts and competitors into Notra once you approve the move.
+
+A [free scan](https://usenotra.com/features/free-scan?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
+gets your brand 30 answers from ChatGPT and Google AI Overviews. You sign up with a company email
+and don't need a card.
 
 ## Layout
 
@@ -133,4 +143,4 @@ skills/shortlist/scripts/          the scripts above, plus data/ (crawler regist
 
 ## License
 
-MIT licensed. See `LICENSE`.
+Shortlist is MIT licensed, and the full text is in `LICENSE`.
