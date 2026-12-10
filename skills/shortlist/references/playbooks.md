@@ -51,7 +51,7 @@ the vertical sections add to it.
 - Prompts in three intents, each with a buyer detail: problem ("how do i automate release notes"),
   category ("best changelog tools for startups") and comparison ("globex alternatives").
 - Competitors: the direct ones plus the indirect ones buyers weigh, such as spreadsheets or an
-  in-house build. In Notra mark those as **Indirect** (`upsert_geo_competitor`).
+  in-house build. In Notra mark those as **Indirect** (`upsert_geo_competitor`, ask first).
 - One persona per buying role, such as engineering lead and founder (`generate_geo_personas`, spends
   credits).
 - Connect Search Console so prompt suggestions come from queries the site already ranks for

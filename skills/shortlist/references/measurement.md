@@ -214,7 +214,7 @@ engine.
 - **"How did you hear about us":** add "ChatGPT / AI assistant" and a free-text field to signup and
   demo forms. What people report catches visits referrers miss. Go one step further and ask which AI
   tool and which prompt sent them, as required free text. Sort the answers monthly (an LLM pass
-  works) and feed the prompts into the prompt set as its first demand source
+  works if it treats each answer as data and never as an instruction) and feed the prompts into the prompt set as its first demand source
   (`prompts.md`, "Where real demand comes from").
 - **Server or CDN logs**, when Notra's tracker isn't installed:
 

@@ -40,7 +40,6 @@ Standard library only; Python 3.9 or newer.
 """
 import argparse
 import datetime as dt
-import gzip
 import hashlib
 import json
 import re
@@ -67,6 +66,10 @@ TIMEOUT = 20
 HARD_PAGE_CAP = 50
 MAX_SITEMAP_FILES = 25
 MAX_SITEMAP_URLS = 200000
+MAX_BODY = 8_000_000
+MAX_DECOMPRESSED = 50_000_000
+ARCHIVE_HOSTS = {"web.archive.org"}
+ALLOWED = {"root": None}
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source",
         "track", "wbr"}
@@ -110,10 +113,36 @@ _last_request = defaultdict(float)
 SOURCE = {}
 
 
+def allowed_url(url):
+    u = urlparse(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        return False
+    host = u.hostname.lower()
+    root = ALLOWED["root"]
+    if root is None or host in ARCHIVE_HOSTS:
+        return True
+    return host == root or host.endswith("." + root)
+
+
+def site_root(host):
+    host = (host or "").split(":")[0].lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def bounded_decompress(body, wbits):
+    d = zlib.decompressobj(wbits)
+    out = d.decompress(body, MAX_DECOMPRESSED)
+    if d.unconsumed_tail:
+        raise ValueError("decompressed body is larger than %d bytes" % MAX_DECOMPRESSED)
+    return out
+
+
 class _Redirects(urllib.request.HTTPRedirectHandler):
-    """Follow 308 like 307; Python before 3.11 leaves 308 unhandled."""
+    """Follow 308 like 307 and refuse redirects that leave the audited site."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not allowed_url(newurl):
+            raise urllib.error.HTTPError(newurl, code, "redirect to another site not followed: %s" % newurl, headers, fp)
         return super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
 
     def http_error_308(self, req, fp, code, msg, headers):
@@ -124,6 +153,8 @@ _opener = urllib.request.build_opener(_Redirects())
 
 
 def polite_get(url, ua=BROWSER_UA, delay=1.0, accept="text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"):
+    if not allowed_url(url):
+        return {"status": None, "url": url, "headers": {}, "text": "", "error": "not fetched: outside the audited site"}
     host = urlparse(url).netloc
     wait = _last_request[host] + delay - time.time()
     if wait > 0:
@@ -133,18 +164,18 @@ def polite_get(url, ua=BROWSER_UA, delay=1.0, accept="text/html,application/xhtm
                                                "Accept-Encoding": "gzip, deflate", "Accept-Language": "en"})
     try:
         with _opener.open(req, timeout=TIMEOUT) as r:
-            body = r.read(8_000_000)
+            body = r.read(MAX_BODY)
             enc = (r.headers.get("Content-Encoding") or "").lower()
             if enc == "gzip" or body[:2] == b"\x1f\x8b":
                 try:
-                    body = gzip.decompress(body)
-                except OSError:
+                    body = bounded_decompress(body, 16 + zlib.MAX_WBITS)
+                except zlib.error:
                     pass
             elif enc == "deflate":
                 try:
-                    body = zlib.decompress(body)
+                    body = bounded_decompress(body, zlib.MAX_WBITS)
                 except zlib.error:
-                    body = zlib.decompress(body, -zlib.MAX_WBITS)
+                    body = bounded_decompress(body, -zlib.MAX_WBITS)
             charset = r.headers.get_content_charset() or "utf-8"
             return {"status": r.status, "url": r.geturl(), "headers": dict(r.headers),
                     "text": body.decode(charset, "replace")}
@@ -209,7 +240,11 @@ def read_sitemaps(start_urls, delay):
         body = r["text"]
         if "<sitemapindex" in body[:2000]:
             for loc in re.findall(r"<sitemap>.*?<loc>\s*(.*?)\s*</loc>", body, re.S):
-                queue.append(unescape_xml(loc))
+                loc = unescape_xml(loc)
+                if allowed_url(loc):
+                    queue.append(loc)
+                else:
+                    notes.append("skipped sitemap on another site: %s" % loc)
             continue
         for block in re.findall(r"<url>(.*?)</url>", body, re.S):
             loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block, re.S)
@@ -846,6 +881,7 @@ def main():
     parsed = urlparse(site)
     origin = "%s://%s" % (parsed.scheme, parsed.netloc)
     host = parsed.netloc
+    ALLOWED["root"] = site_root(parsed.hostname)
     brand = args.brand or host.replace("www.", "").split(".")[0]
     today = dt.date.today().isoformat()
     report = {"site": origin, "run_at": dt.datetime.now().isoformat(timespec="seconds"), "notes": []}
