@@ -1,0 +1,22 @@
+{
+ "note": "Robots.txt tokens that Notra's tracking registry doesn't list as AI agents but that decide AI visibility, plus AI bots cross-checked against Promptwatch's public bot directory (https://promptwatch.com/bots, read 2026-12-10). Only user-agent tokens are recorded here; categories are ours.",
+ "agents": [
+  {"agent": "Googlebot", "vendor": "Google", "category": "search-index", "robotsTokens": ["Googlebot"], "feeds": "Google Search, AI Overviews and AI Mode", "verifiedByIp": true, "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+  {"agent": "Bingbot", "vendor": "Microsoft", "category": "search-index", "robotsTokens": ["Bingbot"], "feeds": "Bing, Copilot, and engines that use Bing results", "verifiedByIp": true, "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"},
+  {"agent": "Google-Extended", "vendor": "Google", "category": "control-token", "robotsTokens": ["Google-Extended"], "feeds": "Gemini training and grounding in the Gemini app and Vertex AI; not AI Overviews", "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+  {"agent": "Applebot-Extended", "vendor": "Apple", "category": "control-token", "robotsTokens": ["Applebot-Extended"], "feeds": "Apple foundation model training only; doesn't crawl", "source": "https://support.apple.com/en-us/119829"},
+  {"agent": "MistralAI-Training", "vendor": "Mistral", "category": "training-crawler", "robotsTokens": ["MistralAI-Training"], "source": "https://promptwatch.com/bots"},
+  {"agent": "PetalBot", "vendor": "Huawei", "category": "search-index", "robotsTokens": ["PetalBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "Diffbot-User", "vendor": "Diffbot", "category": "assistant-browse", "robotsTokens": ["Diffbot-User"], "source": "https://promptwatch.com/bots"},
+  {"agent": "PhindBot", "vendor": "Phind", "category": "search-index", "robotsTokens": ["PhindBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "iAskBot", "vendor": "iAsk", "category": "search-index", "robotsTokens": ["iAskBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "Andibot", "vendor": "Andi", "category": "search-index", "robotsTokens": ["Andibot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "SemanticScholarBot", "vendor": "Ai2", "category": "training-crawler", "robotsTokens": ["SemanticScholarBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "Reflectionbot", "vendor": "Reflection AI", "category": "training-crawler", "robotsTokens": ["Reflectionbot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "SBIntuitionsBot", "vendor": "SB Intuitions", "category": "training-crawler", "robotsTokens": ["SBIntuitionsBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "bedrockbot", "vendor": "Amazon", "category": "search-index", "robotsTokens": ["bedrockbot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "Haiku-SearchBot", "vendor": "Haiku", "category": "assistant-browse", "robotsTokens": ["Haiku-SearchBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "KlaviyoAIBot", "vendor": "Klaviyo", "category": "training-crawler", "robotsTokens": ["KlaviyoAIBot"], "source": "https://promptwatch.com/bots"},
+  {"agent": "OctenSearchBot", "vendor": "Octen", "category": "search-index", "robotsTokens": ["OctenSearchBot"], "source": "https://promptwatch.com/bots"}
+ ]
+}

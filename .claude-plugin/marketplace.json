@@ -1,0 +1,14 @@
+{
+  "name": "notra",
+  "description": "Agent skills from Notra (usenotra.com)",
+  "owner": { "name": "Notra", "url": "https://usenotra.com" },
+  "plugins": [
+    {
+      "name": "shortlist",
+      "source": "./",
+      "description": "Shortlist: evidence-based GEO / AEO audits and everyday AI visibility questions, on Notra's data or by hand.",
+      "license": "MIT",
+      "homepage": "https://github.com/usenotra/shortlist"
+    }
+  ]
+}
