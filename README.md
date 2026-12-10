@@ -9,7 +9,7 @@
 [![Release](https://shieldcn.dev/github/usenotra/shortlist/release.svg)](https://github.com/usenotra/shortlist/releases)
 [![License](https://shieldcn.dev/github/usenotra/shortlist/license.svg)](LICENSE)
 [![GitHub stars](https://shieldcn.dev/github/usenotra/shortlist/stars.svg)](https://github.com/usenotra/shortlist/stargazers)
-[![Built by Notra](https://shieldcn.dev/badge/built_by-Notra.svg)](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
+[![Built by Notra](.github/built-by-notra.svg)](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
 
 [Notra](https://www.usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) ·
 [Agentside](https://useagentside.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) ·
