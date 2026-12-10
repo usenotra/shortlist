@@ -66,8 +66,8 @@ CRAWLERS = [
     {"token": "Applebot", "costs": "Siri and Spotlight",
      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)"},
     {"token": "Applebot-Extended", "costs": "Apple model training", "ua": None},
-    {"token": "Meta-ExternalAgent", "costs": "Meta AI", "ua": "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)"},
-    {"token": "Amazonbot", "costs": "Amazon's AI answers", "ua": ua_for("Amazonbot", "0.1", "https://developer.amazon.com/support/amazonbot")},
+    {"token": "Meta-ExternalAgent", "costs": "Meta AI training and product indexing", "ua": "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)"},
+    {"token": "Amazonbot", "costs": "Amazon training and product use (search answers use Amzn-SearchBot)", "ua": ua_for("Amazonbot", "0.1", "https://developer.amazon.com/support/amazonbot")},
     {"token": "DuckAssistBot", "costs": "DuckDuckGo AI answers", "ua": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)"},
     {"token": "CCBot", "costs": "Common Crawl, used in many training sets", "ua": "CCBot/2.0 (https://commoncrawl.org/faq/)"},
 ]

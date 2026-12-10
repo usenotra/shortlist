@@ -47,7 +47,7 @@ STATE_FILE = "notra-handoff-state.json"
 INPUT_FILES = ("scope.json", "brand.json", "prompts.md")
 
 PROMPT_TYPES = ("best", "persona", "alternatives", "vs", "price", "howto", "branded", "other")
-BRANDED_TYPES = ("branded", "vs", "alternatives")
+BRANDED_TYPES = ("branded",)
 WORDS = ("category", "buyer")
 CADENCES = ("daily", "every_other_day", "weekly")
 CADENCE_HOURS = {"daily": 24, "every_other_day": 48, "weekly": 168}
@@ -286,7 +286,7 @@ def build_payload(folder, args):
             entries.append(val if isinstance(val, dict) else {"name": str(val)})
     competitors, seen = [], set()
     own = set(domains)
-    tracked_names = [name] + aliases
+    own_names = [name] + aliases
     for e in entries:
         cname = str(e.get("name") or "").strip()
         if not cname or len(cname) > SHORT_MAX:
@@ -309,7 +309,6 @@ def build_payload(folder, args):
             row["domain"] = dom
         row["aliases"] = c_aliases
         competitors.append(row)
-        tracked_names += [cname] + c_aliases
     if len(competitors) > MAX_COMPETITORS:
         notes.append(f"{len(competitors)} competitors; only the first {MAX_COMPETITORS} are sent")
         competitors = competitors[:MAX_COMPETITORS]
@@ -349,7 +348,7 @@ def build_payload(folder, args):
     prompts_path = os.path.join(folder, "prompts.md")
     if not os.path.exists(prompts_path):
         die(f"no prompts.md in {folder}")
-    name_res = [name_pattern(n) for n in dedupe(tracked_names) if n]
+    name_res = [name_pattern(n) for n in dedupe(own_names) if n]
     prompts, seen_text, seen_ref = [], set(), set()
     too_short, too_long, dupes, branded = [], [], 0, 0
     for row in load_prompt_rows(prompts_path):
@@ -438,7 +437,7 @@ def print_summary(body, notes, summary):
     print(f"  Competitors ({len(h['competitors'])}): {comps or 'none'}", file=out)
     cols = ", ".join(c["name"] for c in h["nameCollisions"])
     print(f"  Name collisions ({len(h['nameCollisions'])}): {cols or 'none'}", file=out)
-    print(f"  Prompts: {len(h['prompts'])}, of which {summary['branded']} name the brand or a competitor "
+    print(f"  Prompts: {len(h['prompts'])}, of which {summary['branded']} name the brand "
           "(tracked, but left out of visibility rates)", file=out)
     print(f"  Markets: {', '.join(h['markets']) or 'none'} · Languages: {', '.join(h['languages']) or 'from markets'}"
           f" · Engines: {', '.join(h['engines']) or 'Notra defaults'}", file=out)
@@ -759,6 +758,8 @@ class Identity:
                 uri = dig(att, "attempt", "verification_uri")
                 if not uri:
                     die("the claim attempt returned no verification_uri", EXIT_API)
+                self.entry["attemptExpiresAt"] = dig(att, "attempt", "expires_at")
+                self.save()
                 return uri
             code = error.code if error else ""
             if code in ("invalid_claim_token", "claim_expired", "claim_revoked", "already_claimed") and attempt == 0:
@@ -799,7 +800,10 @@ def issuer_of(args):
 
 
 def resource_of(args):
-    return args.resource or os.environ.get("NOTRA_API_RESOURCE") or DEFAULT_RESOURCE
+    value = args.resource if args.resource is not None else os.environ.get("NOTRA_API_RESOURCE")
+    if value is None:
+        return DEFAULT_RESOURCE
+    return None if value.strip().lower() in ("", "none") else value.strip()
 
 
 def api(ident, method, url, body=None, headers=None):
@@ -946,6 +950,30 @@ def fetch_status(ident, state):
     return res
 
 
+def renew_claim(ident, state, res):
+    """Send a fresh claim attempt once the last one expired. WorkOS attempts live minutes, the
+    review can take longer, so the link has to be current when the person approves."""
+    if ident.claimed or res.get("status") not in ("pending", "approved"):
+        return False
+    stage = res.get("stage")
+    if stage == "awaiting_code" and res.get("codeReady"):
+        return False
+    if stage not in ("awaiting_review", "awaiting_payment", "awaiting_code"):
+        return False
+    expires = iso_ts(ident.entry.get("attemptExpiresAt") if ident.entry else None)
+    if expires and expires > time.time() + 5:
+        return False
+    base = state.get("apiBase") or DEFAULT_API_BASE
+    try:
+        uri = ident.claim_url()
+        api(ident, "POST", f"{base}/v1/geo/handoffs/{urllib.parse.quote(state['handoffId'], safe='')}/claim",
+            {"claimUrl": uri})
+    except ApiError as e:
+        note(f"couldn't renew the approval link yet ({e}); trying again shortly")
+        return False
+    return True
+
+
 def ident_for_state(args, state, folder):
     issuer = state.get("issuer") or issuer_of(args)
     return Identity(issuer, resource_of(args), folder)
@@ -983,8 +1011,11 @@ def cmd_status(args):
             last = key
         if closed(res):
             return EXIT_CLOSED
+        if args.wait and renew_claim(ident, state, res):
+            continue
         waiting = (res.get("status") in ("pending", "approved")
-                   and res.get("stage") in ("awaiting_review", "awaiting_payment", "applying"))
+                   and (res.get("stage") in ("awaiting_review", "awaiting_payment", "applying")
+                        or (res.get("stage") == "awaiting_code" and not res.get("codeReady"))))
         if not args.wait or not waiting:
             break
         if time.time() > deadline:
@@ -1298,7 +1329,7 @@ def main():
     conn = argparse.ArgumentParser(add_help=False)
     conn.add_argument("--api-base", help=f"Notra API (default $NOTRA_API_BASE or {DEFAULT_API_BASE})")
     conn.add_argument("--issuer", help=f"agent identity issuer (default $NOTRA_OAUTH_ISSUER or {DEFAULT_ISSUER})")
-    conn.add_argument("--resource", help=f"token audience (default $NOTRA_API_RESOURCE or {DEFAULT_RESOURCE})")
+    conn.add_argument("--resource", help=f"token audience (default $NOTRA_API_RESOURCE or {DEFAULT_RESOURCE}); 'none' sends no resource")
 
     shape = argparse.ArgumentParser(add_help=False)
     g = shape.add_argument_group("what to send (all can be changed on the review page)")

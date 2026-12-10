@@ -30,13 +30,23 @@ Python 3, standard library only.
 | `analyze_geo.py` | Splits Notra exports by engine, prompt type and category vs buyer words with confidence intervals; recommendation and first-pick rates, loss reasons, untracked competitors and open ground from your read; a ranked outreach list; share of voice over a locked set |
 | `rate_compare.py` | Is a rate or a change bigger than the noise? |
 | `gsc_filters.py` | Search Console filter URLs (brand, non-brand, AI-style queries, comparisons, Gen AI report pages) and a query-export classifier that proposes prompts |
-| `check_robots.py` | robots.txt and CDN access for 104 agents (the 87 in Notra's AI agent registry plus 17 search bots, control tokens and other AI bots), with what each block costs; tests a draft robots.txt |
+| `check_robots.py` | robots.txt and CDN access for 104 agents (100 with robots tokens; the 87 in Notra's AI agent registry plus 17 search bots, control tokens and other AI bots), with what each block costs; tests a draft robots.txt |
 | `brand_image_audit.py` | What image AI answers can pick for your brand: logo files, Organization logo, og:image, press kit, alt text, sameAs |
 | `check_ai_access.py` | Per-page crawler fetch, noindex/nosnippet, raw HTML text |
 | `site_check.py` | Site crawl for JS-only pages, prices as text, schema, canonicals, sitemap dates |
+| `collect_answers.py` | Manual mode: Claude and Codex answers collected automatically, one clean session per prompt |
 | `score_answers.py` | Manual mode: brand names and citations in pasted answers |
+| `content_inventory.py` | Spam policy candidates: URL patterns, near-duplicate templates, date-only changes, hidden text, text aimed at AI, schema misuse |
+| `check_markdown.py` | Markdown twins: `Accept: text/markdown`, `.md` URLs, `Link` and `Vary` headers, llms.txt |
+| `notra_handoff.py` | Moves a finished audit into Notra after you approve it |
 
 ## Install
+
+Any agent that reads skills (Claude Code, Codex, Cursor, Copilot, OpenCode, Amp and more):
+
+```bash
+npx skills add usenotra/shortlist
+```
 
 Claude Code:
 
@@ -44,6 +54,23 @@ Claude Code:
 /plugin marketplace add usenotra/shortlist
 /plugin install shortlist@notra
 ```
+
+Codex:
+
+```bash
+codex plugin marketplace add usenotra/shortlist
+```
+
+Then open `/plugins` and install Shortlist.
+
+GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add usenotra/shortlist
+copilot plugin install shortlist@notra
+```
+
+Cursor: Customize, then From GitHub Repository, and paste `usenotra/shortlist`.
 
 Or copy `skills/shortlist` into your agent's skills folder (`.claude/skills/`, `.agents/skills/`).
 

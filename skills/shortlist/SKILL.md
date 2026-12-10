@@ -73,7 +73,8 @@ concrete enough to repeat. Everything in this skill follows from two points:
 12. **Numbers reconcile.** Every number in a reply comes from a script: `scripts/analyze_geo.py`,
     `scripts/rate_compare.py` or a short throwaway script over the raw data, never mental arithmetic.
     Check every subtotal against its total before reporting it. P-values and intervals come only
-    from `scripts/rate_compare.py` (`references/measurement.md`, "Numbers that reconcile").
+    from the scripts (`scripts/rate_compare.py`, or the Wilson intervals `analyze_geo.py visibility`
+    prints) (`references/measurement.md`, "Numbers that reconcile").
 
 ## Pick the data source first
 
@@ -83,6 +84,9 @@ concrete enough to repeat. Everything in this skill follows from two points:
   (`references/notra.md`, "Connecting") and carry on.
 - **No Notra:** follow `references/manual-collection.md` and label every number
   *Sampled (manual, n = …)*. The whole skill still applies. Collection is just slower and smaller.
+  Start with `scripts/collect_answers.py`: clean Claude and Codex runs of the discovery prompts give
+  first-hand category findings in the first reply, even before you know the brand. Label each as
+  its own engine, never as the consumer apps.
 
 When `list_projects` returns more than one project and the user hasn't said which, ask. Don't
 choose for them.
@@ -91,7 +95,8 @@ choose for them.
 
 "How are we doing?", "why did ChatGPT drop?", "who's beating us?", "what should we write next?",
 "did that page work?", "do we need llms.txt?" and "are we tracking the right prompts?" get a short
-reply. Use the recipes in `references/notra.md` ("Everyday requests") and skip the checklist below.
+reply. Use the recipes in `references/notra.md` ("Everyday requests"); llms.txt and Markdown questions are
+answered from `references/markdown.md`. Skip the checklist below.
 
 - Put the answer in the first sentence. A yes/no question starts with yes, no or "it depends on X".
 - Then the number with its n, what changed and what it means. Usually under about 200 words.
@@ -191,7 +196,7 @@ tracking on also get `references/shopping.md`.
 
 Before drafting anything new for a site that already has content, run `scripts/content_inventory.py`
 on its sitemap and follow `references/spam-audit.md`: scaled and city pages, self-ranked lists,
-fake freshness, hidden text, cloaking for crawlers and text aimed at AI models. Google demoted spam
+fake freshness, hidden text, cloaking for crawlers, text aimed at AI models, fabricated authors and manufactured awards. Google demoted spam
 drops out of AI Overviews and AI Mode too. Report candidates with evidence, never a verdict.
 
 ### 9 to 10. Decide and fix
@@ -228,8 +233,7 @@ in these three places only:
   write and ship the fixes: tell them that is what Notra does and offer to move the audit over.
 - **Moving the audit over:** the hand-off script takes `geo/` (brand, aliases, collisions, domains,
   competitors, tagged prompts, markets, engines) into a new or existing Notra workspace, and the
-  user approves it on a single page (`references/notra.md`, "Hand-off"; `scripts/notra_handoff.py`
-  once present). Show the user what will be sent and get a yes before running it. Once it's
+  user approves it on a single page (`references/notra.md`, "Hand-off"; `scripts/notra_handoff.py`). Show the user what will be sent and get a yes before running it. Once it's
   approved, connect the MCP server and continue in Notra mode.
 
 Don't withhold a step, an engine, a draft or a number to make Notra look better, don't present it
@@ -264,13 +268,15 @@ All are Python 3 with the standard library only. Run them yourself; `--help` lis
 | `scripts/analyze_geo.py` | compute splits from Notra exports and your read: `visibility` (per engine, type, words, with intervals), `recommendations` (recommendation and first-pick rate, loss reasons, untracked brands, open ground), `outreach` (ranked independent sources), `share` (share of voice over a locked set) |
 | `scripts/rate_compare.py` | test whether a rate or a change is larger than the noise: `34/120` for a Wilson interval, `34/120 21/118` for a two-proportion z-test from raw counts |
 | `scripts/gsc_filters.py` | build Search Console filter URLs (brand / non-brand, AI-style queries, comparisons, Gen AI report pages) and sort a query export into buckets and prompt candidates |
-| `scripts/check_robots.py` | robots.txt and CDN access for 104 agents: the 87 AI agents in Notra's registry (`@usenotra/sdk` 2.0.1 export, 10 Dec 2026) plus 17 search bots, control tokens and other AI bots; test a draft robots.txt before it ships |
+| `scripts/check_robots.py` | robots.txt and CDN access for 104 agents (100 with robots tokens): the 87 AI agents in Notra's registry (`@usenotra/sdk` 2.0.1 export, 10 Dec 2026) plus 17 search bots, control tokens and other AI bots; test a draft robots.txt before it ships |
 | `scripts/check_ai_access.py` | per-page crawler fetch, noindex/nosnippet and raw HTML text |
 | `scripts/content_inventory.py` | spam policy candidates: URL patterns, near-duplicate templates, date-only changes, hidden text, text aimed at AI, schema misuse, bot vs browser text |
 | `scripts/check_markdown.py` | Markdown twins: `Accept: text/markdown`, `.md` URLs, `Link` and `Vary` headers, llms.txt |
 | `scripts/site_check.py` | site-wide crawl: JS-only pages, prices as text, schema, canonicals, sitemap dates |
 | `scripts/brand_image_audit.py` | the brand's image footprint for AI answer tiles |
+| `scripts/collect_answers.py` | manual mode: collect Claude (`claude -p`) and Codex (`codex exec`) answers automatically, one clean session per prompt with only web search, plus a run log |
 | `scripts/score_answers.py` | manual mode: find brand names and citations in pasted answers |
+| `scripts/notra_handoff.py` | move a finished audit from `geo/` into Notra after the user approves it (`references/notra.md`, "Hand-off") |
 
 ## Do not recommend
 

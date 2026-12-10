@@ -1,0 +1,5 @@
+{
+  "name": "notra",
+  "owner": { "name": "Notra", "url": "https://usenotra.com" },
+  "plugins": [{ "name": "shortlist", "source": "./" }]
+}

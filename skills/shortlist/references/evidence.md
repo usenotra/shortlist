@@ -58,7 +58,7 @@ Answers (State of AI Search):
 | Id | Finding | n / window | Label |
 | --- | --- | --- | --- |
 | D2 | Named is not cited. The 90 tracked brands were named in 28.0% of answers on average and had their own site cited in 7.7%. Neon was named in 82% and neon.com cited in 21%. The two rates correlate at 0.60. October, through the APIs: 29.9% named, 10.7% cited. <https://www.usenotra.com/blog/where-ai-answers-get-their-sources> | 4,912 answers, 6 categories, Nov 2026 | Measured |
-| D3 | Engines draw from different pools. AI Overviews cited YouTube in 44% to 70% of answers and Reddit in 35% to 63% in every category where those domains made the top ten (five of six each). The ChatGPT consumer app cited them in 0%. Claude cited Reddit in 3% to 16%. ChatGPT leaned on vendor pages, vendor blogs and GitHub. Same URL as D2 | 4,912 answers, AI Overview n = 18 to 20 per category, Nov 2026 | Measured |
+| D3 | Engines draw from different pools. AI Overviews cited YouTube in 44% to 70% of answers and Reddit in 35% to 63% in every category where those domains made the top ten (five of six each). The ChatGPT consumer app cited them in 0% of this sample (D3b shows the API cited Reddit in October, and other studies find ChatGPT citing Reddit), so say "in Notra's November sample of ChatGPT app answers", never "ChatGPT doesn't cite Reddit". Claude cited Reddit in 3% to 16%. ChatGPT leaned on vendor pages, vendor blogs and GitHub. Same URL as D2 | 4,912 answers, AI Overview n = 18 to 20 per category, Nov 2026 | Measured |
 | D3b | Through the API in October, ChatGPT cited Reddit in 1% to 44% of answers depending on category. In the November consumer app it cited none. Surface and month both changed, so this shows that API and app answers differ, not why | report CSVs, Oct and Nov 2026 | Measured (recomputed) |
 | D4 | Sources per answer, range across six categories: ChatGPT app 3.3 to 4.4, Gemini 5.3 to 7.4, Claude 6.1 to 8.6, AI Overviews 6.1 to 8.5, Perplexity 10.0 to 10.9. Same URL as D2 | 200 answers per chat engine per category, Nov 2026 | Measured |
 | D4b | ChatGPT through the API cited 13.7 to 17.5 sources per answer in October, against 3.3 to 4.4 in the consumer app in November | 200 answers per category | Measured (recomputed) |
@@ -86,7 +86,7 @@ AI bots on usenotra.com:
 
 | Id | Finding | n / window | Label |
 | --- | --- | --- | --- |
-| L1 | 860 of 291,830 AI bot requests went to `/llms.txt` (0.3%). GPTBot asked once in 874 requests, ClaudeBot 3 times in 1,801, PerplexityBot once in 1,969 | 90 days to 24 Nov 2026 | First-party |
+| L1 | 860 of 291,830 AI-related requests (AI bots plus the 10.5% of clients tied to no AI company, L8) went to `/llms.txt` (0.3%). GPTBot asked once in 874 requests, ClaudeBot 3 times in 1,801, PerplexityBot once in 1,969 | 90 days to 24 Nov 2026 | First-party |
 | L3 | Most OpenAI and Anthropic llms.txt requests came from agents acting for a person: 13 of OpenAI's 16 from ChatGPT-User. Meta-ExternalAgent's 179 came from a crawler that fetched everything (190,504 requests over 1,112 URLs) | same | First-party |
 | L4 | Share of each bot's requests that asked for Markdown: Claude Code 98.5% (131 of 133), GPTBot 30.7%, ClaudeBot 18.3%, ChatGPT-User 3.4% (18 of 537, 8 of them llms.txt), Claude-User 1 of 44, Perplexity-User 0 of 10 | 11 to 24 Nov 2026 | First-party |
 | L5 | Bots fetching for a live answer open the URL a person would open. `/pricing` vs `/pricing.md`: ChatGPT-User 172 vs 0, Claude Code 161 vs 2, Claude-User 33 vs 0 | 90 days to 24 Nov 2026 | First-party |

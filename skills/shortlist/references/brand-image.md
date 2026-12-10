@@ -10,7 +10,7 @@ and improve which image appears.
 **Evidence status: hypothesis.** The pattern below comes from Notra's own tests in December 2026
 (ChatGPT iOS, repeated chats; one brand got 7 different images in 9 runs, never from its own site).
 That is a small sample on one engine. The changes follow from the pattern but are untested. Label
-them *Hypothesis* in any report, ship them, and re-measure the same prompts 1 to 2 weeks later.
+the pattern *Sampled (n = 9, one brand, ChatGPT iOS)* and the fixes as untested in any report, ship them, and re-measure the same prompts 1 to 2 weeks later.
 
 ## What we saw
 

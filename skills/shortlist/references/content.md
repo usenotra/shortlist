@@ -70,7 +70,8 @@ numbers, a verdict for each use case, code samples or a last-updated date.
   versions and content hidden behind clicks don't count (`technical.md`).
 - **Show a real author and real dates.** Give a published date, an "updated" date that means
   something and an author with relevant expertise. Readers and engines both use these to judge
-  trust.
+  trust. Never invent a person or a credential: Google's guidance calls fabricated creator profiles
+  deception (`spam-audit.md`, check 10).
 - **Add tables where readers compare** things such as plans, specs or alternatives. Pages that don't
   need a table or an FAQ block shouldn't get one.
 

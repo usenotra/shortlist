@@ -39,7 +39,7 @@ the vertical sections add to it.
 | Find the pages engines cite, then work three fronts: owned pages, the comparison and "best X" pages in the category and the communities each engine leans on. Tracked brands were named in 28% of answers and had their own site cited in 7.7% (D2) | 4, 10 | `list_cited_source_scores`, `list_geo_shelf_sources` |
 | Put prices, limits and comparisons as text in server-rendered HTML, not behind JavaScript or a click | 6 | `get_geo_agent_readiness`, `scripts/site_check.py` |
 | Ask buyers which AI tool and which prompt sent them (`measurement.md`, "First-party data") | 2, 11 | `get_geo_web_analytics` |
-| Re-measure after every change and every model release | 11 | `get_geo_changes`, `rescan_geo_prompt` |
+| Re-measure once, 2 to 4 weeks after the fixes ship; recurring checks belong in Notra | 11 | `get_geo_changes`, `rescan_geo_prompt` |
 
 ## Software and B2B SaaS
 
@@ -160,8 +160,9 @@ rivals. Most of its answers will come from searched pages, not memory.
    incumbents. Step 10.
 7. **Run the pipeline with agents and a human editor.** Agents find gaps, draft pages and refresh
    pages whose data changed; a person checks every draft (`content.md`, review checklist).
-8. **Give assistants a way to use the product:** an MCP server, an app in ChatGPT and an llms.txt that
-   leads with facts. Treat llms.txt as cheap hygiene, not a ranking lever.
+8. **Give assistants a way to use the product:** an MCP server, an app in ChatGPT and an llms.txt on the
+   developer docs, where coding agents read it (`markdown.md`). Don't expect it to change what
+   assistants say about you.
 9. **Smooth the noise.** Read rates over a rolling window (`measurement.md`, "Sampling").
 
 **Measure:** non-branded mention and citation rates per engine (`get_geo_visibility_overview`),

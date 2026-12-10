@@ -2,7 +2,8 @@
 
 Contents: why it matters for AI answers · what changed in 2026 · before you start · inventory ·
 the checks (scaled pages, doorways, self-ranked lists, third-party sections, expired domains and
-redirects, fake freshness, hidden text and cloaking, schema misuse, text aimed at AI models) ·
+redirects, fake freshness, hidden text and cloaking, schema misuse, text aimed at AI models,
+fabricated authors, manufactured awards) ·
 fixes · prioritizing · reporting manual action risk · sources
 
 Run this on a site that already exists, before you draft new content for it. A page that Google
@@ -32,6 +33,7 @@ Every row is *Published* and was checked against the primary source on 10 Dec 20
 | 18 to 21 Aug | August 2026 spam update | Status dashboard |
 | 28 Aug | "Site reputation abuse" renamed "Site reputation policy". From 30 Aug a manual action under it affects results outside the EEA only. Inside the EEA the section may be ranked separately from the main site. The page added the factors a human reviewer weighs (presentation, quality, authorship and near-identical copies elsewhere) | Search Central blog; spam policies |
 | 24 Sep to 8 Oct | September 2026 spam update | Status dashboard |
+| From 10 Nov, about 14 days | November 2026 core update (not a spam update, but log its window too) | Status dashboard |
 | 23 Nov | "Back button hijacking FAQ" added under the malicious practices policy; current version of the spam policies page ("Last updated 2026-11-23 UTC") | Spam policies; documentation updates |
 | 24 Nov | December 2026 core update preannounced for December; not started as of 10 Dec. Google also published "Attribution and factuality in Search generative AI features" and "Control how your content is used for generative AI at Google" | Status dashboard; documentation updates |
 | 2 Dec | The "AI features and your website" page was removed and now redirects to the AI optimization guide, which was updated the same day | Documentation updates |
@@ -66,6 +68,11 @@ What practitioners observed (*not confirmed by Google*; quote with the source an
 - Sites with many self-ranked "best X" lists lost visibility from January 2026 (Lily Ray and
   others via Search Engine Roundtable, 13 Mar 2026). Google has announced no listicle-specific
   update, and later analyses disagree on whether listicles as such were demoted.
+- On 9 Dec 2026, the day the December spam update finished, an SEO agency (Indexsy, with Tristan
+  Zheng) reported self-ranked "best X in Y" lists on local business sites being hit "in the past few
+  weeks" and that it had deleted its own. It also called llms.txt, chunking and rewriting for AI
+  overrated. Anecdotal, and the same post sells award pages and press releases as an AI package, so
+  quote it as a practitioner report, not evidence.
 - December 2026: one day in, coverage had forum anecdotes only, mostly about low-quality and
   AI-written content. Search Engine Roundtable reports Google described it on LinkedIn as "a normal
   spam update"; that post wasn't checked here.
@@ -81,7 +88,8 @@ What practitioners observed (*not confirmed by Google*; quote with the source an
   say so at the top of the report and keep every finding at *Sampled*.
 - Ask whether the site's code or CMS is available. User-agent switches, date logic and sitemap
   generation are much easier to confirm in code than from outside.
-- Write the date windows of the 2026 spam and core updates (table above) into `geo/spam-audit.md`
+- Write the date windows of the 2026 spam and core updates (table above, including the November
+  core update and the announced December core update) into `geo/spam-audit.md`
   before you look at traffic, so you compare drops against them and not the other way round.
 - Fetch politely. The script sends one request per second per host and fetches at most 50 pages.
 
@@ -155,6 +163,14 @@ availability, case studies). Consolidate the rest into one strong page with 301 
 variant. Noindex pages people use on the site but that shouldn't be in search. Google's own advice
 for scaled content is "exclude it from Search". Delete (404 or 410) pages with no traffic, no links
 and no purpose.
+
+When an LLM fills a template from public data, check two more things before anything ships. First,
+the data's real granularity: many public sources are published by county or metro area, or only for
+larger places, so dozens of pages end up showing the same figure under different names, which is
+the near-duplicate pattern above. Second, every number and verdict the model writes: Google's
+guidance on generative AI content asks publishers to check what AI produced before publishing, and
+nobody can do that by hand for thousands of pages, so scale the page count to what people can
+actually review.
 
 ### 2. Doorway pages
 
@@ -302,7 +318,14 @@ time (fix it anyway, it wastes the signal).
 
 **Fix:** derive `lastmod` and `dateModified` from the content's real last change (a content hash or
 the CMS revision), show "updated" only when something a reader would notice changed and drop years
-from titles unless the page really covers that year.
+from titles unless the page really covers that year. Keep the visible "updated" date,
+`dateModified` and the sitemap `lastmod` identical.
+
+When the team wants fresher pages, give them a triage instead of a date bump: sort posts into
+time-sensitive (prices, tool lists, comparisons, anything with a year), evergreen (leave the date
+alone) and dead weight (thin, duplicate or obsolete; merge into a stronger post with a 301 or
+retire it). Each month, really update the 10 to 20 time-sensitive posts that matter most, then
+change their dates.
 
 ### 7. Hidden text and cloaking, including for AI crawlers
 
@@ -391,6 +414,55 @@ possible hack and check Search Console's Security issues report.
 
 **Fix:** delete it. Don't reword it into a softer instruction. Put the facts the brand wants repeated
 in plain visible text (`content.md`).
+
+### 10. Fabricated authors and credentials
+
+**Look for:** bylines and "reviewed by" lines for people who don't exist or don't hold the
+credential shown: stock or AI-generated headshots, the same reviewer on hundreds of pages, a
+credential (CFP, MD, CPA, attorney) with no verifiable listing, author pages with no history outside
+the site.
+
+**Detect:** reverse-search author photos; look each credential up in the issuing body's public
+register (CFP Board, state medical and bar registries); count pages per reviewer in the inventory
+and compare with what one person could review.
+
+**Policy:** Google's people-first content guidance (updated 5 Oct 2026) says: "avoid using deceptive
+authorship information. Fabricating creator profiles (such as by using AI-generated headshots,
+made-up names, or false credentials to make content appear as if it was written by human experts)
+is a form of deception. Any form of deception makes a page untrustworthy to both users and our
+automated quality systems, and is a signal of a low-quality page." It is quality guidance, not a
+named spam policy, so word it that way. Outside Google, credential names can be certification marks
+(CFP is owned by CFP Board), and the FTC treats misleading expertise claims as deception; tell the
+user to check with counsel rather than calling it illegal.
+
+**Severity:** High on health, money, legal and safety topics; Medium elsewhere.
+
+**Fix:** remove fabricated people. Byline the real staff who wrote or edited the page, and show
+"reviewed by" only for a real, verifiable reviewer who actually reviewed that page. Say when AI
+helped draft it.
+
+### 11. Manufactured awards and syndicated "#1" claims
+
+**Look for:** award badges on the site whose issuer is the brand, its agency or a site that gives
+the same award to anyone who pays; "named #1" or "best in [city]" claims that trace back only to the
+brand's own press releases; release pages with keyword-rich followed links.
+
+**Detect:** open each badge's link and read who runs the award, how entries are judged and how many
+winners it has; search the exact "#1" phrase in quotes and check whether every hit is the same
+syndicated release; look at the anchors and `rel` values in the brand's releases.
+
+**Policy:** Google's AI optimization guide says 'seeking inauthentic "mentions" across the web isn't
+as helpful as it might seem', its spam definition covers manipulating generative AI responses, and
+its link spam policy names optimized anchor text in press releases. None of them names awards, so
+word it as a pattern match. A "#1" claim may need substantiation as advertising; leave that to
+counsel.
+
+**Severity:** Medium for invented awards and "#1" release campaigns; Low for a single release with
+followed links.
+
+**Fix:** remove badges from awards that don't judge entries, stop the syndication campaign, mark
+release links `rel="nofollow"` or `rel="sponsored"` and replace the claim with evidence a reader can
+check: reviews, case studies, real rankings with their method.
 
 ## Fixes
 

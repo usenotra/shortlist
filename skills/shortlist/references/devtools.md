@@ -88,5 +88,5 @@ reported more than 80% of databases created by AI agents, May 2025) are *Publish
 ## Report
 
 One table: task, finished (yes/no), where it failed, the doc page responsible and the fix. Then a
-version table: package, version in the docs, latest version. Run it again after every major
-release, new SDK or API version and after each docs fix.
+version table: package, version in the docs, latest version. Run it once more after the docs
+fixes ship; for checks after every release, use Notra or the team's own CI.

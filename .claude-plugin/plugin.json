@@ -1,8 +1,22 @@
 {
   "name": "shortlist",
   "version": "0.1.0",
-  "description": "Shortlist: evidence-based GEO / AEO for your agent. Measures how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity, Claude and Copilot mention, cite and recommend your brand, finds why competitors win, and ranks the fixes. Runs on Notra's AI visibility data, with a manual mode without it.",
-  "author": { "name": "Notra", "url": "https://usenotra.com" },
+  "description": "Evidence-based GEO/AEO audits for your agent: how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity, Claude and Copilot mention, cite and recommend your brand, why competitors win and which fixes to ship. Runs on Notra's AI visibility data, with a manual mode without it.",
+  "author": {
+    "name": "Notra",
+    "url": "https://usenotra.com"
+  },
   "homepage": "https://github.com/usenotra/shortlist",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/usenotra/shortlist",
+  "keywords": [
+    "geo",
+    "aeo",
+    "ai-search",
+    "seo",
+    "ai-visibility",
+    "chatgpt",
+    "perplexity",
+    "ai-overviews"
+  ]
 }

@@ -30,8 +30,8 @@ crawlers drops out.
 | `Google-Extended` | Google | A product token with no crawler of its own. It controls Gemini training **and grounding in the Gemini app and Vertex AI** | Gemini training and possibly Gemini app answers. AI Overviews are unaffected |
 | `Bingbot` | Microsoft | Bing index, which powers Copilot and feeds other engines | Bing, Copilot and engines that use Bing results |
 | `Applebot` / `Applebot-Extended` | Apple | Applebot crawls for Siri and Spotlight. Applebot-Extended never crawls; it only decides whether Applebot's data may train Apple's foundation models | Apple search features (Applebot) or Apple training only (Applebot-Extended). Blocking Applebot-Extended leaves pages in Apple search |
-| `Meta-ExternalAgent` | Meta | Crawling for Meta AI products and training | Meta AI |
-| `Amazonbot` | Amazon | Amazon services, including Alexa and Rufus answers | Amazon AI surfaces |
+| `Meta-ExternalAgent` | Meta | Meta says it crawls "for use cases such as training AI models or improving products by indexing content directly" | Meta AI training and possibly Meta AI product answers |
+| `Amazonbot` | Amazon | "used to improve our products and services", including model training. Amazon's search experiences use separate agents, `Amzn-SearchBot` and `Amzn-User` | Amazon training and product use, not Amazon search answers |
 | `DuckAssistBot` | DuckDuckGo | Fetches for DuckAssist answers | DuckDuckGo AI answers |
 | `MistralAI-User` | Mistral | Live fetch for Le Chat users | Le Chat answers |
 | `CCBot` | Common Crawl | Open crawl that many model trainers use | Inclusion in third-party training sets |
@@ -77,8 +77,8 @@ Allow: /
 Sitemap: https://www.example.com/sitemap.xml
 ```
 
-Before recommending the second file, tell the user that blocking `Google-Extended` may also cost
-grounding in the Gemini app. For `OAI-SearchBot`, OpenAI says a robots.txt change takes about 24
+Before recommending the second file, tell the user that blocking `Google-Extended` also stops
+grounding in the Gemini app and Vertex AI. For `OAI-SearchBot`, OpenAI says a robots.txt change takes about 24
 hours to apply.
 
 The failures that show up most often:

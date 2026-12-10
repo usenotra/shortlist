@@ -30,7 +30,7 @@ numbers shift by study, by engine and by month. Build the list from the brand's 
 5. Note for each target whether the brand is missing, listed but poorly described or listed
    accurately. Then choose the matching play below.
 
-Refresh the list every month. Cited sources turn over quickly, and a large share of cited URLs
+Cited sources turn over quickly, and a large share of cited URLs
 changes from one run to the next.
 
 Vendor roundups deserve a look of their own. In Notra's email API data (Nov 2026, 818 answers) four
@@ -80,8 +80,8 @@ appear, at what position and whether there is a link. Treat it as a pipeline:
 Engines build a brand's description from many pages at the same time. If those pages agree on what
 the brand is and who it serves, the answer repeats that. If they disagree, the answer hedges, goes
 with the version repeated most or holds on to an old one. This is usually the reason a brand gets
-mentioned without being recommended for the need it cares about (`measurement.md`, "Cited is not
-recommended"). The sources the engine reads don't link the brand to that need in the buyer's words.
+mentioned without being recommended for the need it cares about (`measurement.md`, "The four-step
+ladder"). The sources the engine reads don't link the brand to that need in the buyer's words.
 
 1. **Write the canonical description.** Keep it to one short paragraph covering the category, the
    audience, the two or three things that set the brand apart and the pricing model. Use the
@@ -167,6 +167,30 @@ posts, or press releases distributed on other sites". Mark such links `rel="nofo
 `rel="sponsored"`. Put the report's main findings in crawlable text as well, not only in a gated PDF
 or an image.
 
+**Awards, badges and "#1" press releases.** Agencies now sell these as AI shortcuts: an award the
+agency itself runs ("Vancouver Dining Awards"), a badge for the winner's site, and a release that
+calls the client "the #1 concrete contractor in Fort Worth", syndicated to hundreds of news sites.
+The bet is that repetition gets the claim into AI Overviews. Treat them as follows:
+
+- An award the brand or its agency created and gives out is not independent recognition. Calling it
+  one is the inauthentic mention Google's AI guide warns about, and to buyers it can be a misleading
+  claim. Don't recommend it. Real awards from bodies that judge entries are fine to show.
+- A syndicated release repeats one claim from one source. It isn't independent coverage, its links
+  fall under the link spam policy quoted above, and a "#1" or "best" claim needs evidence the brand
+  can show. Releases with real news or data are fine; write them for the journalists who might cover
+  them, not for the wire's syndication count.
+- If the user is already doing either, say what the risk is in calibrated words: it "matches what
+  Google calls inauthentic mentions" and "may need substantiation as an advertising claim; check
+  with counsel". Practitioners report that it works for now in local search; that is anecdotal
+  (*Published*, vendor claim), and so were self-ranked lists until they were demoted.
+
+**Specialists and proof pages.** A narrow, explicit position gets recommended for specific requests
+more easily than a do-everything one: "emergency plumbing in Montrose, 24/7" fits "emergency plumber
+near me in Montrose" better than "plumbing services". Say who the service is for in plain words on
+each service page. Put case studies, reviews and team bios with qualifications in the main
+navigation, so an engine checking whether a recommendation will help can find the evidence. Keep up
+with reviews on Yelp, Trustpilot or Google: engines read the bad ones too.
+
 **Partners and integrations.** Partner directories, marketplace listings and integration docs on
 other companies' sites are third-party pages that describe what the brand can do in concrete terms.
 Keep them up to date.
@@ -179,7 +203,9 @@ talk page, directories, cited pages, engine feedback, support tagging) is the co
 
 ## Lines not to cross
 
-- No fake reviews, sock puppets, seeded threads, undisclosed paid mentions or mention farms.
+- No fake reviews, sock puppets, seeded threads, undisclosed paid mentions or mention farms. No
+  awards the brand or its agency invented, and no syndicated releases whose point is to repeat a
+  "#1" claim across hundreds of sites.
 - Employees, agencies and paid partners who recommend the product have to disclose the connection.
   The FTC's Endorsement Guides require disclosure of material connections. Reddit's rules forbid
   content and vote manipulation, and many communities ban undisclosed self-promotion.

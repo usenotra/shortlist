@@ -32,12 +32,14 @@ NO_ROBOTS = {
     "ChatGPT-User": "OpenAI says robots.txt may not apply to user-initiated fetches",
     "Perplexity-User": "Perplexity says it generally ignores robots.txt for user requests",
 }
-ORDER = {"search-index": 0, "assistant-browse": 1, "control-token": 2, "training-crawler": 3}
+RETIRED = {"claude-web", "anthropic-ai"}
+ORDER = {"search-index": 0, "assistant-browse": 1, "control-token": 2, "training-crawler": 3, "retired": 4}
 IMPACT = {
     "search-index": "CRITICAL: the engine can't index these pages, so it can't cite them",
     "assistant-browse": "HIGH: assistants can't read these pages live while answering",
     "control-token": "CHECK: see notes for what this token controls",
     "training-crawler": "CHOICE: training only; doesn't remove the site from AI answers",
+    "retired": "NONE: the vendor retired this token, so rules naming it have no effect",
 }
 
 
@@ -78,7 +80,8 @@ def load_agents():
             tokens = [t for t in (robots_token(u) for u in a.get("userAgents", [])) if t]
             if a.get("match") == "exact" and a.get("agent") in ("Gemini",):
                 tokens = []
-            agents.append({"agent": a["agent"], "vendor": a.get("vendor", ""), "category": a.get("category", ""),
+            category = "retired" if a["agent"].lower() in RETIRED else a.get("category", "")
+            agents.append({"agent": a["agent"], "vendor": a.get("vendor", ""), "category": category,
                            "tokens": tokens, "confidence": a.get("confidence", ""), "source": a.get("source", "")})
     with open(os.path.join(HERE, "data", "extra_agents.json"), encoding="utf-8") as f:
         known = {a["agent"].lower() for a in agents}

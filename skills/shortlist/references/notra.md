@@ -57,20 +57,24 @@ when the user wants ongoing tracking (SKILL.md, "Keeping it running").
    only if the user already picked a plan; `--engines`, `--languages`, `--cadence` and `--no-scan`
    change the rest.
 2. **Send it.** Ask the person which email they sign in to Notra with (or will sign up with), then
-   run `python3 scripts/notra_handoff.py geo --email <their email>`. It sends that file and prints a
-   review link, the AI answers per month the setup would use, and Notra's warnings. Give the
-   person the link.
+   run `python3 scripts/notra_handoff.py start geo --email <their email>`. It sends that file and
+   prints a review link, the AI answers per month the setup would use, and Notra's warnings. Give
+   the person the link, then run `python3 scripts/notra_handoff.py status geo --wait` while they
+   review. The approval link Notra needs from this machine lasts only a few minutes, and the wait
+   renews it, so it is current whenever the person approves.
 3. **What the person sees.** One review page in Notra. They pick or create a workspace and project,
    edit the prompts, competitors, collisions, engines and languages, and see how many AI answers
    it uses per month. If the workspace has no plan, they pick one there. There is no free trial; a
    company email can run a free first scan instead. If they leave the first scan ticked, it starts
    on approval, and the page shows how many answers it uses.
-4. **The code.** After approving, Notra shows the person a code. Ask them to read it to you, then
-   run `python3 scripts/notra_handoff.py code geo <CODE>`. Never invent, guess or reuse a code: it
+4. **The code.** After approving, Notra shows the person a code. `status --wait` returns once the
+   code is on their screen. Ask them to read it to you, then run
+   `python3 scripts/notra_handoff.py code geo <CODE>`. Never invent, guess or reuse a code: it
    is what proves the person approved. If this machine's identity was approved before, there is no
    code; run `python3 scripts/notra_handoff.py status geo --wait` instead.
-5. **What lands in Notra.** The prompts keep their words and type tags. Branded prompts (branded,
-   vs, alternatives, or naming a tracked brand) are tracked but left out of visibility rates. The
+5. **What lands in Notra.** The prompts keep their words and type tags. Prompts of type `branded`, or
+   that name the brand or one of its aliases, are tracked but left out of visibility rates.
+   Prompts that name only competitors, such as vs and alternatives prompts, still count. The
    script writes `notra_project_id` into `geo/scope.json` and each prompt's Notra id into a
    `notra_id` column in `geo/prompts.md`, so `analyze_geo.py` splits keep working on Notra exports.
 6. **Connect and continue.** The script prints MCP instructions per client from Notra's response.
@@ -143,7 +147,7 @@ same `days` or `from`/`to`); defaults differ per tool.
    to see whether the window is stable. If there is no scan data, ask before `create_geo_scan`.
 4. **Lost prompts.** `list_geo_content_gaps` (sorted by opportunity) and
    `list_geo_prompt_result_summaries` with `mentioned: false`. Export all summary rows (page through
-   `nextCursor`) into `geo/facts.md` working tables so counts are computed, not eyeballed.
+   `nextCursor`) into `geo/data/` so `analyze_geo.py` computes the counts instead of eyeballing them.
 5. **Read answers.** For each lost prompt and a random sample of won prompts, call
    `get_geo_prompt_result_detail` and record the recommendation read in
    `geo/recommendations.csv` (`references/diagnosis.md`). Note `searchQueries` (fan-out) and the

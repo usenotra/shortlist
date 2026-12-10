@@ -40,20 +40,40 @@ Discovery prompts use ids `p01…` and branded prompts use `b01…`.
 
 ## Collect
 
-**Claude (automatic, with care).** A Claude Code subagent picks up the user's CLAUDE.md files and
-memory, and those may name the brand. To avoid that, start a separate Claude run per prompt from an
-empty temp folder:
+**Claude and Codex (automatic).** Run these right away, before the paste pack and even before you
+know the brand's name or domain: discovery prompts never name the brand, so the answers already show
+who gets recommended in the category, in which situations, and which pages get cited. That gives
+the user first-hand findings in the first reply instead of only a prompt list. Score the brand once
+you know it.
 
 ```bash
-cd "$(mktemp -d)" && claude -p "<prompt> Answer as you would for a user asking this. Search the web if you would normally. End with the URLs you used."
+python3 scripts/collect_answers.py geo --dry-run     # runs per engine and rough cost
+python3 scripts/collect_answers.py geo               # Claude and Codex, one clean run per prompt
+python3 scripts/collect_answers.py geo --engines claude --samples 3 --ids p11,p12,p13
 ```
 
-Save each reply exactly as returned to `geo/answers/claude/<id>.md`. If a reply includes text that
-isn't part of the answer (remarks about its own setup), remove it and add a line noting what you
-removed. Label the engine "Claude (agent + web search)": it is close to claude.ai but not
-identical. If you used subagents instead of clean runs, label the column "possibly contaminated".
-If neither option is available, leave Claude out. Don't answer the prompts yourself, since you
-already know the brand.
+Each prompt runs in its own empty temporary folder with only web search allowed:
+
+- **Claude** (`claude -p`): settings, MCP servers, skills and saved sessions off, so CLAUDE.md
+  files, memory and connected tools can't leak the brand. About $0.08 of Claude usage per prompt.
+- **Codex** (`codex exec`): read-only sandbox, live web search, no saved session, the user's
+  config.toml and rules ignored, ChatGPT apps, plugins and memories off and HOME pointed at an
+  empty folder. The login is never copied. Skills installed in the Codex home stay visible by name;
+  the run log lists them. It uses the Codex plan's usage.
+
+Answers are saved verbatim to `geo/answers/<engine>/<id>.md`, lines where a run describes its own
+setup are removed with a note, and `geo/answers/runs.json` logs each run. Say the rough cost before
+a run of more than about 30 prompts. Skip an engine whose CLI isn't installed; the script does.
+
+Don't use a subagent instead: it inherits CLAUDE.md files and memory. If neither CLI is available,
+leave these engines out rather than answering the prompts yourself, since you already know the
+brand.
+
+How to report them: "Claude (agent + web search, clean run)" and "OpenAI model via Codex (agent +
+web search, clean run)", each its own engine, *Sampled (n = …, date)*. Neither is the claude.ai or
+ChatGPT app, and they say nothing about Gemini, Perplexity or Google. Don't build an outreach list
+or a verdict about the engines the user asked about from them alone; use them to show the category,
+then confirm with the paste pack.
 
 **ChatGPT, Gemini, Perplexity, Google AI Mode, Copilot (by hand).** Write `geo/paste-pack.md` with
 one numbered block per prompt and ask the user to:
