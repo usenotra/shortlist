@@ -223,6 +223,8 @@ def main():
             entry["note"] = NO_ROBOTS[a["agent"]]
         if blocked:
             entry["impact"] = IMPACT.get(a["category"], "")
+            if a["agent"] in NO_ROBOTS:
+                entry["impact"] = "LOW: user-initiated fetches may ignore robots.txt, so this rule may do nothing; it doesn't control search inclusion"
             if a["agent"] == "Google-Extended":
                 entry["impact"] = "CHECK: blocks Gemini training AND grounding in the Gemini app and Vertex AI; AI Overviews are unaffected"
             elif a["agent"] == "Applebot-Extended":
@@ -236,7 +238,7 @@ def main():
                 entry["fetch_note"] = f"homepage {st} for this user agent vs {homepage_status} for a browser" + (" (challenge page)" if challenge else "")
         report["agents"].append(entry)
 
-    crit = [e for e in report["agents"] if e.get("blocked_paths") and e["category"] in ("search-index", "assistant-browse")]
+    crit = [e for e in report["agents"] if e.get("blocked_paths") and e["category"] in ("search-index", "assistant-browse") and e["agent"] not in NO_ROBOTS]
     for e in crit:
         report["issues"].append(f"{e['agent']} ({e['vendor']}, {e['category']}) blocked on {', '.join(e['blocked_paths'])} by {e['paths'][e['blocked_paths'][0]]['rule']} [{e.get('group')} group]")
     fetch_blocks = [e for e in report["agents"] if e.get("fetch_note")]

@@ -210,7 +210,7 @@ and what a pass looks like. A fix with no verify step isn't finished.
 | robots.txt change | `scripts/check_robots.py <domain> --robots-file draft.txt` before shipping, then `scripts/check_robots.py <domain>` on the live file | every search and assistant bot you meant to allow shows `allowed`; every path you meant to close shows `blocked` for every bot |
 | CDN or WAF rule | `scripts/check_robots.py <domain> --fetch`, or `check_ai_access.py URL` | each crawler gets the same 200 as the browser, no 403, 429 or challenge page; with Notra, the bot appears in `get_geo_traffic_overview` within a few days |
 | Server rendering | `curl -s URL \| grep -c "<sentence from the page>"` | count above 0; `check_ai_access.py` shows a raw HTML word count close to what the browser shows |
-| Stray `noindex` / `nosnippet` | `check_ai_access.py URL` and `curl -sI URL \| grep -i x-robots-tag` | no `noindex` or `nosnippet` in the meta tag or header; Search Console URL Inspection says indexing is allowed |
+| Stray `noindex` / `nosnippet` | `check_ai_access.py URL` and `curl -sI URL \| grep -i x-robots-tag` | no `noindex` or `nosnippet` in the meta tag or header; Search Console URL Inspection says indexing is allowed; the **Search generative AI** control in Search Console settings isn't opting the site out |
 | Dead cited URL redirected | `curl -sI <old url>` | a single 301 to a live page that returns 200 |
 | Sitemap or IndexNow | Search Console sitemap report, Bing Webmaster Tools | sitemap read without errors; changed URLs show the new `lastmod` |
 
