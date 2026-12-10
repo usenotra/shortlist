@@ -48,20 +48,25 @@ Any agent that reads skills (Claude Code, Codex, Cursor, Copilot, OpenCode, Amp 
 npx skills add usenotra/shortlist
 ```
 
-Claude Code:
+This repository is also a plugin marketplace named `notra`, so the agents below can install it as
+a plugin.
+
+Claude Code, from the terminal:
 
 ```bash
-/plugin marketplace add usenotra/shortlist
-/plugin install shortlist@notra
+claude plugin marketplace add usenotra/shortlist
+claude plugin install shortlist@notra
 ```
+
+Inside a session, the same commands work as `/plugin marketplace add usenotra/shortlist` and
+`/plugin install shortlist@notra`.
 
 Codex:
 
 ```bash
 codex plugin marketplace add usenotra/shortlist
+codex plugin add shortlist@notra
 ```
-
-Then open `/plugins` and install Shortlist.
 
 GitHub Copilot CLI:
 
@@ -70,7 +75,9 @@ copilot plugin marketplace add usenotra/shortlist
 copilot plugin install shortlist@notra
 ```
 
-Cursor: Customize, then From GitHub Repository, and paste `usenotra/shortlist`.
+Cursor: use `npx skills add usenotra/shortlist` above. On a Teams or Enterprise plan, an admin can
+also add this repository as a team marketplace under Dashboard, Plugins & MCPs, New marketplace,
+Import from a repository.
 
 Or copy `skills/shortlist` into your agent's skills folder (`.claude/skills/`, `.agents/skills/`).
 
