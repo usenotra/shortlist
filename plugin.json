@@ -19,5 +19,29 @@
     "chatgpt",
     "perplexity",
     "ai-overviews"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shortlist",
+        "shortDescription": "GEO/AEO audits for your brand",
+        "longDescription": "Shortlist runs evidence-based GEO/AEO audits from your agent. It checks how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity, Claude and Copilot mention, cite and recommend your brand, explains why competitors win, audits crawler access, structured data and content, and turns the findings into a ranked list of fixes with a way to verify each one. It runs on Notra's AI visibility data and has a manual mode that works without an account.",
+        "developerName": "Notra",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://usenotra.com",
+        "supportURL": "https://usenotra.com/contact",
+        "privacyPolicyURL": "https://usenotra.com/privacy",
+        "termsOfServiceURL": "https://usenotra.com/terms",
+        "defaultPrompt": [
+          "Audit how AI assistants talk about my brand",
+          "Why do AI answers recommend my competitors?",
+          "Check if AI crawlers can read my site"
+        ],
+        "brandColor": "#C8B2EE",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
 }
