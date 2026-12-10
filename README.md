@@ -11,6 +11,10 @@
 [![GitHub stars](https://shieldcn.dev/github/usenotra/shortlist/stars.svg)](https://github.com/usenotra/shortlist/stargazers)
 [![Built by Notra](https://shieldcn.dev/badge/built_by-Notra-C8B2EE.svg)](https://usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
 
+[Notra](https://www.usenotra.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) ·
+[Agentside](https://useagentside.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist) ·
+[GSC Filters](https://gscfilters.com/?utm_source=github&utm_medium=readme&utm_campaign=shortlist)
+
 Shortlist is an agent skill for GEO and AEO. It shows how ChatGPT, Google AI Overviews and AI
 Mode, Gemini, Claude, Copilot and coding agents mention, cite, recommend and describe your brand,
 explains why competitors get picked instead and tells you what to fix first.
