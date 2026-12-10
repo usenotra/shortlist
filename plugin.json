@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shortlist",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Evidence-based GEO/AEO audits for your agent: how ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity, Claude and Copilot mention, cite and recommend your brand, why competitors win and which fixes to ship. Runs on Notra's AI visibility data, with a manual mode without it.",
   "author": {
     "name": "Notra",
