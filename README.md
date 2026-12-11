@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.svg">
-  <img alt="Shortlist by Notra shows why AI answers recommend your competitors and what to fix first" src=".github/banner-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+  <img alt="Shortlist by Notra shows why AI answers recommend your competitors and what to fix first" src=".github/banner-light.png">
 </picture>
 
 # Shortlist
